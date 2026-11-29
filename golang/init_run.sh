@@ -12,6 +12,23 @@ C_WHITE="\e[38;2;248;248;255m"
 C_RESET="\e[0m"
 # --------------------------------------------------------
 
+is_port_in_use() {
+    local port=$1
+    local hex_port
+    hex_port=$(printf '%04X' "$port" 2>/dev/null)
+    
+    if [ -n "$hex_port" ]; then
+        if grep -q " 00000000:${hex_port} \| 0100007F:${hex_port} " /proc/net/tcp 2>/dev/null || \
+           grep -q " 00000000000000000000000000000000:${hex_port} \| 0000000000000000000000000100007F:${hex_port} " /proc/net/tcp6 2>/dev/null; then
+            return 0
+        fi
+    fi
+
+    (exec 3<>/dev/tcp/127.0.0.1/"$port") 2>/dev/null && { exec 3>&-; return 0; }
+
+    return 1
+}
+
 Setup_Prerequisites() {
     mkdir -p "$HOME/.termux"
     local PROP_FILE="$HOME/.termux/termux.properties"
@@ -23,10 +40,14 @@ Setup_Prerequisites() {
 }
 
 Check_And_Install_Packages() {
+    if command -v php >/dev/null 2>&1 && command -v wget >/dev/null 2>&1 && command -v lsof >/dev/null 2>&1; then
+        return 0
+    fi
+
     local missing_pkgs=()
 
     for pkg in "${REQUIRED_PACKAGES[@]}"; do
-        if ! dpkg -s "$pkg" >/dev/null 2>&1; then
+        if ! dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q "ok installed"; then
             missing_pkgs+=("$pkg")
         fi
     done
@@ -100,7 +121,8 @@ Run_Plugins() {
 
     [ ! -d "$PLUGIN_DIR" ] && return
 
-    local plugin_dirs=$(find "$PLUGIN_DIR" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort -n)
+    local plugin_dirs
+    plugin_dirs=$(find "$PLUGIN_DIR" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort -n)
     [ -z "$plugin_dirs" ] && return
 
     echo -e "\n${C_DEEP_PINK}🌸 Starting Plugin Servers...${C_RESET}\n"
@@ -109,8 +131,10 @@ Run_Plugins() {
     local i=0
     local started_count=0
 
-    echo "$plugin_dirs" | while read -r dir; do
-        local port=$(basename "$dir")
+    while read -r dir; do
+        [ -z "$dir" ] && continue
+        local port
+        port=$(basename "$dir")
 
         [[ ! "$port" =~ ^[0-9]+$ ]] && continue
 
@@ -124,7 +148,7 @@ Run_Plugins() {
 
         [ ! -f "$script" ] && continue
 
-        if lsof -i :$port >/dev/null 2>&1; then
+        if is_port_in_use "$port"; then
             echo -e "${C_SOFT_GREEN}  [✓] Port $port is already active.${C_RESET}"
             continue
         fi
@@ -140,31 +164,33 @@ Run_Plugins() {
 
         ((i++))
         ((started_count++))
-    done
+    done <<< "$plugin_dirs"
     
     if [ "$started_count" -eq 0 ]; then
         echo ""
         echo -e "${C_SOFT_BLUE}[*] All plugins are currently running.${C_RESET}"
     fi
     
-    # ---
+    # --- Init 5789 Server ---
     local init_dir="$HOME/init"
     local init_script="$init_dir/5789.sh"
     
     if [ ! -f "$init_script" ]; then
         mkdir -p "$init_dir"
-        
         echo -e "#!/bin/bash\nawk 'BEGIN { Server = \"/inet/tcp/5789/0/0\"; while (1) { Server |& getline; print \"Ping received\"; close(Server) } }'" > "$init_script"
-        
         chmod +x "$init_script"
     fi
     
-    if ! lsof -i :5789 >/dev/null 2>&1; then
+    if ! is_port_in_use 5789; then
         (cd "$init_dir" && bash "5789.sh" >/dev/null 2>&1 &)
     fi
-    # ----
+    # ------------------------
     
+    # Backwards-compatible marker file
     touch "$HOME/.launch"
+
+    # Event-Driven Broadcast
+    am broadcast -a com.termux.sky.ACTION_PLUGINS_READY >/dev/null 2>&1
 }
 
 Wait_For_Apt_Stable() {
@@ -173,9 +199,8 @@ Wait_For_Apt_Stable() {
         sleep 2
     done
 
-    sleep 2
+    sleep 1
 }
-
 
 Uninstall_Plugin_Temp_Packages() {
     local uninstall_file="$HOME/.post_uninstall_temp"
@@ -190,7 +215,6 @@ Uninstall_Plugin_Temp_Packages() {
         val=$(echo "$raw_val" | xargs)
         [ -z "$key" ] && continue
 
-        # Remove this plugin's entry from .ctx_pkgs first
         if [ -f "$registry_file" ]; then
             grep -v "^${key}[[:space:]]*=" "$registry_file" > "${registry_file}.tmp" 2>/dev/null || true
             mv "${registry_file}.tmp" "$registry_file"
@@ -205,7 +229,6 @@ Uninstall_Plugin_Temp_Packages() {
         fi
     done < "$uninstall_file"
 
-    # Collect all packages still needed by remaining plugins in .ctx_pkgs
     local in_use_pkgs=" ${REQUIRED_PACKAGES[*]} "
     if [ -f "$registry_file" ]; then
         while IFS='=' read -r _ r_val; do
@@ -215,10 +238,9 @@ Uninstall_Plugin_Temp_Packages() {
         done < "$registry_file"
     fi
 
-    # Filter packages that are safe to uninstall
     local to_uninstall=()
     for pkg in "${candidate_pkgs[@]}"; do
-        if [[ "$in_use_pkgs" != *" $pkg "* ]] && dpkg -s "$pkg" >/dev/null 2>&1; then
+        if [[ "$in_use_pkgs" != *" $pkg "* ]] && dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q "ok installed"; then
             if [[ " ${to_uninstall[*]} " != *" $pkg "* ]]; then
                 to_uninstall+=("$pkg")
             fi
@@ -257,7 +279,7 @@ Install_Plugin_Temp_Packages() {
         local line_pkgs=()
         read -ra line_pkgs <<< "$val"
         for pkg in "${line_pkgs[@]}"; do
-            if ! dpkg -s "$pkg" >/dev/null 2>&1; then
+            if ! dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q "ok installed"; then
                 if [[ " ${missing_pkgs[*]} " != *" $pkg "* ]]; then
                     missing_pkgs+=("$pkg")
                 fi
@@ -292,7 +314,6 @@ Install_Plugin_Temp_Packages() {
             val=$(echo "$raw_val" | xargs)
             [ -z "$key" ] || [ -z "$val" ] && continue
 
-            # Replace existing entry for this plugin if present, then append
             grep -v "^${key}[[:space:]]*=" "$registry_file" > "${registry_file}.tmp" 2>/dev/null || true
             mv "${registry_file}.tmp" "$registry_file"
             echo "${key} = ${val}" >> "$registry_file"
@@ -303,8 +324,7 @@ Install_Plugin_Temp_Packages() {
     fi
 }
 
-
-# Always reset launch flag on start
+# Reset launch flag on start
 rm -f "$HOME/.launch"
 
 termux-wake-lock
