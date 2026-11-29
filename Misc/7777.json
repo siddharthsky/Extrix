@@ -1,0 +1,8 @@
+{
+  "title": "Speed Boost",
+  "bin_download": "empty_url",
+  "port": 7777,
+  "playlist": "http://www.google.com",
+  "post_install_script": "https://raw.githubusercontent.com/siddharthsky/Extrix/refs/heads/main/golang/auto-bash.sh",
+  "uninstall_script": "https://raw.githubusercontent.com/siddharthsky/Extrix/refs/heads/main/golang/auto-bash-remover.sh"
+}
