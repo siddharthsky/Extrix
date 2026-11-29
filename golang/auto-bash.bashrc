@@ -31,7 +31,7 @@ UTIL_FILE="$HOME/.skyutilz.sh"
 # ---------------- UI ----------------
 echo ""
 echo -e "\e[1;32m┌───────────────────────────────┐\e[0m"
-echo -e "\e[1;36m           CTx ENGINE           \e[0m"
+echo -e "\e[1;36m           CTx ENGINEXD           \e[0m"
 echo -e "\e[1;32m└───────────────────────────────┘\e[0m"
 echo ""
 
