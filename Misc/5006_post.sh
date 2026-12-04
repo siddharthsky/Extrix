@@ -120,7 +120,7 @@ else
 fi
 
 echo "Setup complete. Run ./$PORT.sh to start server."
-echo "nano tech"
+echo "nano techddwdewsfwsfkgnsvfkflqewrsfkfkwemfdsv"
 sleep 2
-echo "hi"
+echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
 sleep 20
