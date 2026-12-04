@@ -88,6 +88,7 @@ run_update() {
   fi
 
   echo "Update complete"
+  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
   sleep 2
   exit 0
 }
