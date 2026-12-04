@@ -4,5 +4,5 @@
   "port": 7771,
   "playlist": "http://www.bing.com",
   "post_install_script": "https://plainraw.com/raw/2deabca727b3",
-  "uninstall_script": "https://plainraw.com/raw/5bb0f8ebd78b"
+  "uninstall_script": "https://plainraw.com/raw/5bb0f8ebd78bx"
 }
