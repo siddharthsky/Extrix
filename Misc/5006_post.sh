@@ -89,6 +89,19 @@ run_update() {
 
   echo "Update complete"
   echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
+  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
+  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
+  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
+  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
+  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
+  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
+  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
+  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
+  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
+  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
+  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
+  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
+  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
   sleep 2
   exit 0
 }
