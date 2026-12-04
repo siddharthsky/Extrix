@@ -88,20 +88,6 @@ run_update() {
   fi
 
   echo "Update complete"
-  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
-  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
-  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
-  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
-  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
-  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
-  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
-  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
-  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
-  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
-  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
-  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
-  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
-  echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
   sleep 2
   exit 0
 }
@@ -134,7 +120,4 @@ else
 fi
 
 echo "Setup complete. Run ./$PORT.sh to start server."
-echo "nano techddwdewsfwsfkgnsvfkflqewrsfkfkwemfdsv"
 sleep 2
-echo "hiwekflkwernglkwefknwlkfnlkwenflknwelkfnklwenflkwneflwnlkefwkefnlwef"
-sleep 20
