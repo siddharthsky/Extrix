@@ -1,8 +1,8 @@
 {
-  "title": "Sky7t T5 xcd",
+  "title": "Sky7t T5",
   "port": 1110,
-  "playlist": "https://siddharthsky.github.io/sky7t.github.io/0/t5.m3u",
-  "version": 2,
-  "nano": "mask",
-  "nwano": 2
+  "playlist": "siddharthsky.github.io/sky7t.github.io/0/t5.m3u",
+  "version": 3,
+  "nano": "maskdw",
+  "nwano": 222
 }
