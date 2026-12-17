@@ -10,5 +10,7 @@
   "start": "./run.bin run --port 5006 --public",
   "post_install_script": "https://raw.githubusercontent.com/siddharthsky/Extrix/refs/heads/main/Misc/5006_post.sh",
   "updatable": true,
+  "version": 2,
+  "changelog": "- Added local EPG support /n- Updated to latest binary",
   "_note": "Do not rename 'run.bin'; it is hardcoded and must be used as-is. Add arguments to the start command if needed. "
 }
