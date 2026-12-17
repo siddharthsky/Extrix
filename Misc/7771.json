@@ -1,5 +1,5 @@
 {
-  "title": "JioTV EPG",
+  "title": "JioTV Catchup n EPG",
   "bin_download": "empty_url",
   "port": 7771,
   "playlist": "http://www.bing.com",
