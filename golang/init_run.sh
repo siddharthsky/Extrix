@@ -68,7 +68,7 @@ Check_And_Install_Packages() {
                 rm -rf "$PREFIX/etc/apt/sources.list.d/"*
             fi
 
-            pkg update -y
+            pkg update && DEBIAN_FRONTEND=noninteractive pkg upgrade -y -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold"
             if pkg install -y "${missing_pkgs[@]}"; then
                 success=true
                 pkg clean >/dev/null 2>&1
@@ -287,15 +287,17 @@ Install_Plugin_Temp_Packages() {
         done
     done < "$install_file"
 
-    local install_ok=true
+        local install_ok=true
     if [ ${#missing_pkgs[@]} -gt 0 ]; then
         echo -e "\n${C_CHERRY}[!] Installing plugin packages: ${missing_pkgs[*]}${C_RESET}"
-        pkg update -y
-        DEBIAN_FRONTEND=noninteractive apt-get upgrade -y \
-            -o Dpkg::Options::="--force-confdef" \
-            -o Dpkg::Options::="--force-confold"
-
-        if DEBIAN_FRONTEND=noninteractive pkg install -y "${missing_pkgs[@]}"; then
+        if pkg update -y && \
+           DEBIAN_FRONTEND=noninteractive pkg upgrade -y \
+               -o Dpkg::Options::="--force-confdef" \
+               -o Dpkg::Options::="--force-confold" && \
+           DEBIAN_FRONTEND=noninteractive pkg install -y \
+               -o Dpkg::Options::="--force-confdef" \
+               -o Dpkg::Options::="--force-confold" \
+               "${missing_pkgs[@]}"; then
             pkg clean >/dev/null 2>&1
             Wait_For_Apt_Stable
             hash -r
